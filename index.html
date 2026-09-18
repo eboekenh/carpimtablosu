@@ -52,25 +52,29 @@
 </head>
 <body class="min-h-screen flex flex-col text-gray-800">
 
-    <header class="bg-teal-600 text-white p-4 shadow-md text-center rounded-b-3xl">
-        <h1 class="text-3xl md:text-4xl font-bold tracking-wide">✨ Çarpım Tablosu ✨</h1>
-        <p class="text-teal-100 mt-2 text-sm md:text-base">Eğlenerek Öğren, Hızlanarak Kazan!</p>
+    <header class="bg-teal-600 text-white p-4 shadow-md text-center rounded-b-3xl relative">
+        <div class="absolute top-4 right-4 flex gap-2">
+            <button onclick="changeLanguage('tr')" id="btn-lang-tr" class="opacity-100 hover:scale-110 transition-all text-2xl grayscale-0" title="Türkçe">🇹🇷</button>
+            <button onclick="changeLanguage('de')" id="btn-lang-de" class="opacity-40 hover:scale-110 transition-all text-2xl grayscale" title="Deutsch">🇩🇪</button>
+        </div>
+        <h1 data-i18n="headerTitle" class="text-3xl md:text-4xl font-bold tracking-wide">✨ Çarpım Tablosu ✨</h1>
+        <p data-i18n="headerSubtitle" class="text-teal-100 mt-2 text-sm md:text-base">Eğlenerek Öğren, Hızlanarak Kazan!</p>
     </header>
 
     <main class="flex-grow w-full max-w-4xl mx-auto p-4 flex flex-col gap-6 mt-4">
         
         <!-- Sekmeler -->
         <div class="flex justify-center gap-2 md:gap-4 bg-white p-2 rounded-full shadow-sm">
-            <button id="btn-tablo" class="tab-btn active px-4 md:px-8 py-2 md:py-3 rounded-full font-semibold text-sm md:text-lg text-teal-700 bg-teal-50" onclick="switchTab('tablo')">📖 Tabloyu Gör</button>
-            <button id="btn-pratik" class="tab-btn px-4 md:px-8 py-2 md:py-3 rounded-full font-semibold text-sm md:text-lg text-teal-700 bg-teal-50" onclick="switchTab('pratik')">✍️ Pratik Yap</button>
-            <button id="btn-oyun" class="tab-btn px-4 md:px-8 py-2 md:py-3 rounded-full font-semibold text-sm md:text-lg text-teal-700 bg-teal-50" onclick="switchTab('oyun')">🏆 Zamana Karşı</button>
+            <button id="btn-tablo" class="tab-btn active px-4 md:px-8 py-2 md:py-3 rounded-full font-semibold text-sm md:text-lg text-teal-700 bg-teal-50" onclick="switchTab('tablo')"><span data-i18n="tabTablo">📖 Tabloyu Gör</span></button>
+            <button id="btn-pratik" class="tab-btn px-4 md:px-8 py-2 md:py-3 rounded-full font-semibold text-sm md:text-lg text-teal-700 bg-teal-50" onclick="switchTab('pratik')"><span data-i18n="tabPratik">✍️ Pratik Yap</span></button>
+            <button id="btn-oyun" class="tab-btn px-4 md:px-8 py-2 md:py-3 rounded-full font-semibold text-sm md:text-lg text-teal-700 bg-teal-50" onclick="switchTab('oyun')"><span data-i18n="tabOyun">🏆 Zamana Karşı</span></button>
         </div>
 
         <section id="sec-tablo" class="bg-white rounded-3xl p-6 shadow-lg flex flex-col items-center">
-            <h2 class="text-2xl font-bold text-teal-800 mb-6 text-center">Çarpım Tablosu</h2>
+            <h2 data-i18n="titleTablo" class="text-2xl font-bold text-teal-800 mb-6 text-center">Çarpım Tablosu</h2>
             
             <div class="flex flex-wrap justify-center gap-2 mb-6">
-                <p class="w-full text-center text-gray-500 text-sm mb-2">Çalışmak istediğin sayıyı seç:</p>
+                <p data-i18n="descTablo" class="w-full text-center text-gray-500 text-sm mb-2">Çalışmak istediğin sayıyı seç:</p>
                 <!-- Sayı seçici butonlar JS ile doldurulacak -->
                 <div id="table-number-selector" class="flex flex-wrap justify-center gap-2"></div>
             </div>
@@ -81,16 +85,16 @@
         </section>
 
         <section id="sec-pratik" class="bg-white rounded-3xl p-6 shadow-lg flex flex-col items-center hide">
-            <h2 class="text-2xl font-bold text-teal-800 mb-4 text-center">Serbest Pratik</h2>
-            <p class="text-gray-600 mb-6 text-center max-w-md">Kendi hızında çalış. Yanlış yapmaktan korkma, doğruyu öğrenene kadar deneyebilirsin!</p>
+            <h2 data-i18n="titlePratik" class="text-2xl font-bold text-teal-800 mb-4 text-center">Serbest Pratik</h2>
+            <p data-i18n="descPratik" class="text-gray-600 mb-6 text-center max-w-md">Kendi hızında çalış. Yanlış yapmaktan korkma, doğruyu öğrenene kadar deneyebilirsin!</p>
 
             <div class="flex gap-4 mb-6">
                  <select id="pratik-level" class="p-2 rounded-xl border-2 border-teal-200 bg-white text-teal-800 font-semibold focus:outline-none focus:border-teal-500">
-                    <option value="all">Karışık (1-10)</option>
-                    <option value="easy">Kolay (1-5)</option>
-                    <option value="hard">Zor (6-10)</option>
+                    <option data-i18n="optAll" value="all">Karışık (1-10)</option>
+                    <option data-i18n="optEasy" value="easy">Kolay (1-5)</option>
+                    <option data-i18n="optHard" value="hard">Zor (6-10)</option>
                 </select>
-                <button onclick="startPratik()" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-xl font-bold shadow-md transition-colors">Başla</button>
+                <button data-i18n="btnStart" onclick="startPratik()" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-xl font-bold shadow-md transition-colors">Başla</button>
             </div>
 
             <div id="pratik-area" class="w-full max-w-lg bg-yellow-50 p-8 rounded-3xl border-4 border-yellow-200 flex flex-col items-center gap-6 hide">
@@ -107,18 +111,18 @@
                     <!-- Geribildirim mesajları buraya gelecek -->
                 </div>
 
-                <button id="pratik-check-btn" onclick="checkPratikAnswer()" class="w-full bg-teal-600 hover:bg-teal-700 text-white py-4 rounded-2xl font-bold text-xl shadow-lg transition-transform hover:scale-105 active:scale-95">Cevapla</button>
+                <button data-i18n="btnAnswer" id="pratik-check-btn" onclick="checkPratikAnswer()" class="w-full bg-teal-600 hover:bg-teal-700 text-white py-4 rounded-2xl font-bold text-xl shadow-lg transition-transform hover:scale-105 active:scale-95">Cevapla</button>
             </div>
         </section>
 
         <section id="sec-oyun" class="bg-white rounded-3xl p-6 shadow-lg flex flex-col items-center hide">
-            <h2 class="text-2xl font-bold text-teal-800 mb-2 text-center">Zamana Karşı Yarış!</h2>
-            <p class="text-gray-600 mb-6 text-center max-w-md">60 saniye içinde kaç doğru cevap verebilirsin? Rekorunu kır!</p>
+            <h2 data-i18n="titleOyun" class="text-2xl font-bold text-teal-800 mb-2 text-center">Zamana Karşı Yarış!</h2>
+            <p data-i18n="descOyun" class="text-gray-600 mb-6 text-center max-w-md">60 saniye içinde kaç doğru cevap verebilirsin? Rekorunu kır!</p>
 
             <div id="oyun-setup" class="flex flex-col items-center gap-4 w-full">
-                <button onclick="startOyun()" class="bg-gradient-to-r from-orange-400 to-red-500 hover:from-orange-500 hover:to-red-600 text-white px-10 py-4 rounded-full font-bold text-2xl shadow-xl transition-transform hover:scale-105">🚀 Oyunu Başlat</button>
+                <button data-i18n="btnStartGame" onclick="startOyun()" class="bg-gradient-to-r from-orange-400 to-red-500 hover:from-orange-500 hover:to-red-600 text-white px-10 py-4 rounded-full font-bold text-2xl shadow-xl transition-transform hover:scale-105">🚀 Oyunu Başlat</button>
                 <div class="mt-4 p-4 bg-gray-50 rounded-xl border border-gray-200 text-center w-full max-w-sm">
-                    <p class="text-gray-500 font-semibold mb-1">En Yüksek Skorun</p>
+                    <p data-i18n="lblHighScore" class="text-gray-500 font-semibold mb-1">En Yüksek Skorun</p>
                     <p id="high-score-display" class="text-3xl font-bold text-orange-500">0</p>
                 </div>
             </div>
@@ -159,14 +163,14 @@
             </div>
             
             <div id="oyun-result" class="w-full max-w-sm bg-white p-8 rounded-3xl border border-gray-200 shadow-xl flex flex-col items-center gap-4 hide mt-4">
-                <h3 class="text-3xl font-bold text-gray-800">Süre Bitti!</h3>
+                <h3 data-i18n="lblTimeUp" class="text-3xl font-bold text-gray-800">Süre Bitti!</h3>
                 <div class="text-6xl">⏰</div>
                 <div class="text-center">
-                    <p class="text-gray-500 mb-1">Skorun</p>
+                    <p data-i18n="lblScore" class="text-gray-500 mb-1">Skorun</p>
                     <p id="final-score" class="text-5xl font-black text-teal-500">0</p>
                 </div>
                 <p id="score-message" class="text-lg font-semibold text-center mt-2 text-gray-600"></p>
-                <button onclick="resetOyunUI()" class="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-xl font-bold w-full transition-colors">Tekrar Oyna</button>
+                <button data-i18n="btnPlayAgain" onclick="resetOyunUI()" class="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-xl font-bold w-full transition-colors">Tekrar Oyna</button>
             </div>
 
         </section>
@@ -175,13 +179,112 @@
 
     <div id="message-box" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hide opacity-0 transition-opacity duration-300">
         <div class="bg-white p-6 rounded-3xl max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300">
-            <h3 id="msg-title" class="text-xl font-bold mb-2 text-gray-800">Bilgi</h3>
+            <h3 id="msg-title" data-i18n="msgInfo" class="text-xl font-bold mb-2 text-gray-800">Bilgi</h3>
             <p id="msg-content" class="text-gray-600 mb-6">Mesaj içeriği</p>
-            <button onclick="closeMessage()" class="w-full bg-teal-500 hover:bg-teal-600 text-white py-2 rounded-xl font-bold transition-colors">Tamam</button>
+            <button data-i18n="btnOk" onclick="closeMessage()" class="w-full bg-teal-500 hover:bg-teal-600 text-white py-2 rounded-xl font-bold transition-colors">Tamam</button>
         </div>
     </div>
 
     <script>
+        // --- DİL SEÇENEKLERİ (i18n) ---
+        const i18n = {
+            tr: {
+                headerTitle: "✨ Çarpım Tablosu ✨",
+                headerSubtitle: "Eğlenerek Öğren, Hızlanarak Kazan!",
+                tabTablo: "📖 Tabloyu Gör",
+                tabPratik: "✍️ Pratik Yap",
+                tabOyun: "🏆 Zamana Karşı",
+                titleTablo: "Çarpım Tablosu",
+                descTablo: "Çalışmak istediğin sayıyı seç:",
+                titlePratik: "Serbest Pratik",
+                descPratik: "Kendi hızında çalış. Yanlış yapmaktan korkma, doğruyu öğrenene kadar deneyebilirsin!",
+                optAll: "Karışık (1-10)",
+                optEasy: "Kolay (1-5)",
+                optHard: "Zor (6-10)",
+                btnStart: "Başla",
+                btnAnswer: "Cevapla",
+                titleOyun: "Zamana Karşı Yarış!",
+                descOyun: "60 saniye içinde kaç doğru cevap verebilirsin? Rekorunu kır!",
+                btnStartGame: "🚀 Oyunu Başlat",
+                lblHighScore: "En Yüksek Skorun",
+                lblTimeUp: "Süre Bitti!",
+                lblScore: "Skorun",
+                btnPlayAgain: "Tekrar Oyna",
+                msgInfo: "Bilgi",
+                btnOk: "Tamam",
+                errInput: "Lütfen bir sayı gir!",
+                msgCorrect: "🎉 Harika! Doğru Cevap.",
+                msgWrong: "❌ Yanlış. Doğrusu: ",
+                rank0: "Daha çok pratik yapmalısın! 📚",
+                rank1: "İyi başlangıç! Pratikle hızlanacaksın. 🏃‍♂️",
+                rank2: "Harika iş! Oldukça hızlısın. ⚡",
+                rank3: "Muhteşem! Çarpım tablosu ustasısın! 👑",
+                rank4: "İnanılmaz! İnsanüstü bir hız! 🚀",
+                newRecord: "YENİ REKOR! 🎉",
+                recordMsg: "Tebrikler! {score} puan ile yeni en yüksek skorunu elde ettin!"
+            },
+            de: {
+                headerTitle: "✨ Das Einmaleins ✨",
+                headerSubtitle: "Spielend lernen, schneller werden!",
+                tabTablo: "📖 Tabelle ansehen",
+                tabPratik: "✍️ Üben",
+                tabOyun: "🏆 Gegen die Zeit",
+                titleTablo: "Einmaleins-Tabelle",
+                descTablo: "Wähle eine Zahl zum Üben:",
+                titlePratik: "Freies Üben",
+                descPratik: "Übe im eigenen Tempo. Hab keine Angst vor Fehlern, probiere es, bis du es schaffst!",
+                optAll: "Gemischt (1-10)",
+                optEasy: "Leicht (1-5)",
+                optHard: "Schwer (6-10)",
+                btnStart: "Start",
+                btnAnswer: "Antworten",
+                titleOyun: "Rennen gegen die Zeit!",
+                descOyun: "Wie viele richtige Antworten schaffst du in 60 Sekunden? Brich deinen Rekord!",
+                btnStartGame: "🚀 Spiel starten",
+                lblHighScore: "Dein Highscore",
+                lblTimeUp: "Zeit abgelaufen!",
+                lblScore: "Deine Punktzahl",
+                btnPlayAgain: "Nochmal spielen",
+                msgInfo: "Info",
+                btnOk: "OK",
+                errInput: "Bitte gib eine Zahl ein!",
+                msgCorrect: "🎉 Super! Richtige Antwort.",
+                msgWrong: "❌ Falsch. Richtig ist: ",
+                rank0: "Du musst mehr üben! 📚",
+                rank1: "Guter Start! Mit Übung wirst du schneller. 🏃‍♂️",
+                rank2: "Tolle Arbeit! Du bist ziemlich schnell. ⚡",
+                rank3: "Großartig! Du bist ein Einmaleins-Meister! 👑",
+                rank4: "Unglaublich! Übermenschliche Geschwindigkeit! 🚀",
+                newRecord: "NEUER REKORD! 🎉",
+                recordMsg: "Glückwunsch! Du hast einen neuen Highscore von {score} Punkten erreicht!"
+            }
+        };
+
+        let currentLang = 'tr';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Buton stillerini güncelle
+            document.getElementById('btn-lang-tr').classList.toggle('opacity-40', lang !== 'tr');
+            document.getElementById('btn-lang-tr').classList.toggle('grayscale', lang !== 'tr');
+            document.getElementById('btn-lang-tr').classList.toggle('opacity-100', lang === 'tr');
+            document.getElementById('btn-lang-tr').classList.toggle('grayscale-0', lang === 'tr');
+            
+            document.getElementById('btn-lang-de').classList.toggle('opacity-40', lang !== 'de');
+            document.getElementById('btn-lang-de').classList.toggle('grayscale', lang !== 'de');
+            document.getElementById('btn-lang-de').classList.toggle('opacity-100', lang === 'de');
+            document.getElementById('btn-lang-de').classList.toggle('grayscale-0', lang === 'de');
+
+            // DOM üzerindeki textleri güncelle
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.innerText = i18n[lang][key];
+                }
+            });
+        }
+
         // --- GENEL FONKSİYONLAR ---
         
         function showMessage(title, content) {
@@ -190,7 +293,6 @@
             document.getElementById('msg-content').innerText = content;
             
             modal.classList.remove('hide');
-            // Kısa bir gecikme ile opacity class'larını değiştirerek animasyon sağla
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
                 modal.firstElementChild.classList.remove('scale-95');
@@ -206,19 +308,16 @@
             
             setTimeout(() => {
                 modal.classList.add('hide');
-            }, 300); // Transition süresi kadar bekle
+            }, 300);
         }
 
         function switchTab(tabId) {
-            // Butonları güncelle
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById('btn-' + tabId).classList.add('active');
 
-            // Bölümleri güncelle
             document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hide'));
             document.getElementById('sec-' + tabId).classList.remove('hide');
             
-            // Oyundan çıkılıyorsa oyunu sıfırla
             if(tabId !== 'oyun' && oyunTimerInterval) {
                 endOyun(true);
             }
@@ -230,7 +329,7 @@
 
         function initTableSection() {
             const selector = document.getElementById('table-number-selector');
-            selector.innerHTML = ''; // Temizle
+            selector.innerHTML = ''; 
             
             for (let i = 1; i <= 10; i++) {
                 const btn = document.createElement('button');
@@ -239,8 +338,8 @@
                 
                 btn.onclick = () => {
                     currentTableNumber = i;
-                    initTableSection(); // Buton stillerini güncelle
-                    renderTable(); // Tabloyu yeniden çiz
+                    initTableSection(); 
+                    renderTable(); 
                 };
                 selector.appendChild(btn);
             }
@@ -287,21 +386,19 @@
             if (level === 'easy') { max = 5; }
             else if (level === 'hard') { min = 6; max = 9; } 
             
-            // Eğer hard ise, sayıların en az biri zor aralıktan olsun, diğeri herhangi bir şey olabilir.
             if(level === 'hard') {
                  if(Math.random() > 0.5) {
                     pratikN1 = Math.floor(Math.random() * (max - min + 1)) + min;
-                    pratikN2 = Math.floor(Math.random() * 9) + 2; // 2 ile 10 arası
+                    pratikN2 = Math.floor(Math.random() * 9) + 2; 
                  } else {
                     pratikN1 = Math.floor(Math.random() * 9) + 2;
                     pratikN2 = Math.floor(Math.random() * (max - min + 1)) + min;
                  }
             } else {
                  pratikN1 = Math.floor(Math.random() * (max - min + 1)) + min;
-                 pratikN2 = Math.floor(Math.random() * (10 - 1 + 1)) + 1; // 2. sayı hep 1-10 arası
+                 pratikN2 = Math.floor(Math.random() * (10 - 1 + 1)) + 1;
             }
 
-            // Sayıların yerini bazen değiştir (karışık görünsün)
             if(Math.random() > 0.5) {
                 let temp = pratikN1;
                 pratikN1 = pratikN2;
@@ -314,10 +411,9 @@
             elN1.innerText = pratikN1;
             elN2.innerText = pratikN2;
             
-            // Küçük animasyon ekle
             elN1.classList.remove('pop-anim');
             elN2.classList.remove('pop-anim');
-            void elN1.offsetWidth; // Reflow tetikle
+            void elN1.offsetWidth; 
             elN1.classList.add('pop-anim');
             elN2.classList.add('pop-anim');
             
@@ -332,15 +428,14 @@
             const feedbackEl = document.getElementById('pratik-feedback');
 
             if (isNaN(userAnswer)) {
-                feedbackEl.innerText = "Lütfen bir sayı gir!";
+                feedbackEl.innerText = i18n[currentLang].errInput;
                 feedbackEl.className = "h-8 font-bold text-lg md:text-xl rounded-full px-6 py-1 flex items-center justify-center bg-gray-200 text-gray-700 opacity-100 transition-opacity";
                 inputEl.focus();
                 return;
             }
 
             if (userAnswer === correctAnswer) {
-                // Doğru
-                feedbackEl.innerText = "🎉 Harika! Doğru Cevap.";
+                feedbackEl.innerText = i18n[currentLang].msgCorrect;
                 feedbackEl.className = "h-8 font-bold text-lg md:text-xl rounded-full px-6 py-1 flex items-center justify-center bg-green-100 text-green-700 opacity-100 transition-opacity pop-anim";
                 inputEl.classList.remove('border-teal-300', 'border-red-400');
                 inputEl.classList.add('border-green-400');
@@ -352,8 +447,7 @@
                     feedbackEl.classList.add('opacity-0');
                 }, 1000);
             } else {
-                // Yanlış
-                feedbackEl.innerText = `❌ Yanlış. Doğrusu: ${correctAnswer}`;
+                feedbackEl.innerText = i18n[currentLang].msgWrong + correctAnswer;
                 feedbackEl.className = "h-8 font-bold text-lg md:text-xl rounded-full px-6 py-1 flex items-center justify-center bg-red-100 text-red-700 opacity-100 transition-opacity shake-anim";
                 
                 inputEl.classList.remove('border-teal-300');
@@ -366,19 +460,17 @@
                 setTimeout(() => {
                     inputEl.classList.remove('border-red-400');
                     inputEl.classList.add('border-teal-300');
-                    generatePratikQuestion(); // Yanlış da bilse yeni soruya geçsin ki sıkılmasın
+                    generatePratikQuestion(); 
                     feedbackEl.classList.add('opacity-0');
                 }, 2000);
             }
         }
 
-        // Pratik inputunda enter'a basılmasını dinle
         document.getElementById('pratik-input').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') {
                 checkPratikAnswer();
             }
         });
-
 
         // --- BÖLÜM 3: OYUN (ZAMANA KARŞI) MANTIĞI ---
         
@@ -389,7 +481,6 @@
         let isGameActive = false;
         const GAME_DURATION = 60;
         
-        // LocalStorage'dan yüksek skoru al
         let highScore = localStorage.getItem('carpimTablosuHighScore') || 0;
         document.getElementById('high-score-display').innerText = highScore;
 
@@ -410,7 +501,6 @@
                 oyunTimeLeft--;
                 document.getElementById('oyun-timer').innerText = oyunTimeLeft;
                 
-                // Son 10 saniye kırmızı yapıp sallayalım
                 if (oyunTimeLeft <= 10) {
                     const timerEl = document.getElementById('oyun-timer').parentElement;
                     timerEl.classList.remove('border-blue-100');
@@ -429,7 +519,6 @@
             document.getElementById('oyun-score').innerText = oyunScore;
             document.getElementById('oyun-timer').innerText = oyunTimeLeft;
             
-            // Timer stilini sıfırla
             const timerEl = document.getElementById('oyun-timer').parentElement;
             timerEl.classList.remove('border-red-500', 'bg-red-50', 'shake-anim');
             timerEl.classList.add('border-blue-100', 'bg-white');
@@ -438,21 +527,19 @@
         function generateOyunQuestion() {
             if(!isGameActive) return;
 
-            // İlerledikçe zorlaşan sistem
             let min = 2, max = 5;
             if (oyunScore > 10) max = 7;
             if (oyunScore > 20) { min = 3; max = 9; }
             if (oyunScore > 30) { min = 4; max = 10; }
 
             const n1 = Math.floor(Math.random() * (max - min + 1)) + min;
-            const n2 = Math.floor(Math.random() * 9) + 2; // 2-10 arası
+            const n2 = Math.floor(Math.random() * 9) + 2; 
 
             oyunCurrentAnswer = n1 * n2;
             
             document.getElementById('oyun-n1').innerText = n1;
             document.getElementById('oyun-n2').innerText = n2;
 
-            // Animasyon
             document.getElementById('oyun-n1').classList.remove('pop-anim');
             document.getElementById('oyun-n2').classList.remove('pop-anim');
             void document.getElementById('oyun-n1').offsetWidth;
@@ -465,38 +552,30 @@
         function generateOyunOptions(correctAns, n1, n2) {
             let options = [correctAns];
             
-            // 3 tane mantıklı yanlış cevap üret
             while (options.length < 4) {
                 let fakeAns;
                 const fakeType = Math.floor(Math.random() * 3);
                 
                 if (fakeType === 0) {
-                    // Toplama hatası gibi (1 eksik veya 1 fazla)
                     fakeAns = correctAns + (Math.random() > 0.5 ? n1 : -n1);
                 } else if (fakeType === 1) {
-                    // Diğer sayının katı hatası
                     fakeAns = correctAns + (Math.random() > 0.5 ? n2 : -n2);
                 } else {
-                    // Tamamen rastgele ama yakın
                     fakeAns = correctAns + Math.floor(Math.random() * 10) - 5;
                 }
 
-                // Sıfır, negatif veya zaten varsa ekleme
                 if (fakeAns > 0 && !options.includes(fakeAns)) {
                     options.push(fakeAns);
                 }
             }
 
-            // Seçenekleri karıştır
             options.sort(() => Math.random() - 0.5);
 
-            // Butonlara yerleştir
             const optionBtns = document.querySelectorAll('.oyun-option');
             optionBtns.forEach((btn, index) => {
                 btn.innerText = options[index];
-                // Butonun değerini data attribute olarak sakla
                 btn.dataset.value = options[index];
-                btn.disabled = false; // Tıklanabilir yap
+                btn.disabled = false; 
             });
         }
 
@@ -504,7 +583,6 @@
             if(!isGameActive) return;
             
             const btns = document.querySelectorAll('.oyun-option');
-            // Çift tıklamayı önlemek için butonları geçici olarak devre dışı bırak
             btns.forEach(b => b.disabled = true);
 
             const selectedBtn = btns[index];
@@ -516,7 +594,6 @@
             overlay.style.display = 'flex';
 
             if (selectedValue === oyunCurrentAnswer) {
-                // Doğru
                 oyunScore++;
                 document.getElementById('oyun-score').innerText = oyunScore;
                 
@@ -529,11 +606,8 @@
                 }, 300);
 
             } else {
-                // Yanlış
                 overlayIcon.innerText = '❌';
                 overlayIcon.className = 'text-7xl mb-2 shake-anim';
-                
-                // Zaman cezası eklenebilir ama çocuklar için çok sinir bozucu olabilir, şimdilik sadece skoru artırmıyoruz.
                 
                 setTimeout(() => {
                     overlay.style.display = 'none';
@@ -556,23 +630,21 @@
             document.getElementById('final-score').innerText = oyunScore;
 
             let msg = "";
-            if (oyunScore === 0) msg = "Daha çok pratik yapmalısın! 📚";
-            else if (oyunScore < 10) msg = "İyi başlangıç! Pratikle hızlanacaksın. 🏃‍♂️";
-            else if (oyunScore < 20) msg = "Harika iş! Oldukça hızlısın. ⚡";
-            else if (oyunScore < 30) msg = "Muhteşem! Çarpım tablosu ustasısın! 👑";
-            else msg = "İnanılmaz! İnsanüstü bir hız! 🚀";
+            if (oyunScore === 0) msg = i18n[currentLang].rank0;
+            else if (oyunScore < 10) msg = i18n[currentLang].rank1;
+            else if (oyunScore < 20) msg = i18n[currentLang].rank2;
+            else if (oyunScore < 30) msg = i18n[currentLang].rank3;
+            else msg = i18n[currentLang].rank4;
 
             document.getElementById('score-message').innerText = msg;
 
-            // Yüksek skor kontrolü
             if (oyunScore > highScore) {
                 highScore = oyunScore;
                 localStorage.setItem('carpimTablosuHighScore', highScore);
                 document.getElementById('high-score-display').innerText = highScore;
                 
-                // Yeni rekor tebriği (setTimeout ile call stack'in boşalmasını bekle ki ekran çizilsin)
                 setTimeout(() => {
-                    showMessage("YENİ REKOR! 🎉", `Tebrikler! ${highScore} puan ile yeni en yüksek skorunu elde ettin!`);
+                    showMessage(i18n[currentLang].newRecord, i18n[currentLang].recordMsg.replace('{score}', highScore));
                 }, 500);
             }
         }
@@ -586,8 +658,9 @@
         // --- İLK YÜKLEME ---
         window.onload = () => {
             initTableSection();
-            // Varsayılan olarak tablo sekmesini göster
             switchTab('tablo');
+            // Varsayılan dil olan Türkçeyi yükle
+            changeLanguage('tr');
         };
 
     </script>
