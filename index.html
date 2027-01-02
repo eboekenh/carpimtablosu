@@ -270,6 +270,7 @@
 
         function changeLanguage(lang) {
             currentLang = lang;
+            document.documentElement.lang = lang;
             
             // Buton stillerini güncelle
             document.getElementById('btn-lang-tr').classList.toggle('opacity-40', lang !== 'tr');
@@ -666,7 +667,7 @@
             initTableSection();
             switchTab('tablo');
             // Varsayılan dil olan Türkçeyi yükle
-            changeLanguage('tr');
+            changeLanguage((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'de');
         };
 
     </script>
